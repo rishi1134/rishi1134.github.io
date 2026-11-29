@@ -7,47 +7,25 @@ year: "2020"
 category: edge-systems
 order: 2
 header:
-  teaser: /images/pieye_block.png
-teaser: /images/pieye_block.png
-tags: ["Assistive CV", "Embedded Systems", "TensorFlow Edge", "Interactive Vision"]
-affiliation: "Embedded Systems Coursework (ECE4003) | VIT"
-videourl: "https://drive.google.com/file/d/1UOnIgLff9UmnFGvDaFxGuVn7YWzoan8s/view?usp=sharing"
-excerpt: "Interactive assistive vision wearable for individuals with visual impairment and color vision deficiency, featuring dual-mode power-adaptive object detection and tactile pointer-guided color recognition."
+  teaser: /images/pieye_arch.svg
+teaser: /images/pieye_arch.svg
+teaser_fit: contain
+tags: ["Assistive Vision", "Embedded Systems", "Object Detection"]
+affiliation: "Embedded Systems Design (ECE4003) | VIT"
+excerpt: "A wearable camera that names objects and their colours aloud for people with low vision or colour-vision deficiency. It switches between a continuous pointer-guided mode and a low-power on-demand mode based on battery level."
 ---
 
-## Overview
+Pi-Eye is a wearable prototype for people with low vision or colour-vision deficiency. A small camera captures the scene, an embedded board identifies an object and its colour, and the result is read out through an earphone. I built it for the course *ECE4003 Embedded Systems Design* at VIT.
 
-Pi-Eye is an assistive edge-vision prototype engineered to assist individuals with mild to severe visual impairments and severe color vision deficiency (dichromacy or complete absence of cone photoreceptor cells). The wearable system processes real-time camera frames and provides synthesized auditory speech feedback describing object identities and colors.
+## System design
 
-The project was developed as part of the advanced coursework *ECE4003 - Embedded Systems Design* at Vellore Institute of Technology.
+<figure class="project-figure">
+  <img src="{{ site.baseurl }}/images/pieye_arch.svg" alt="Pi-Eye system architecture with MaxMode and MinMode pipelines">
+  <figcaption><strong>Figure 1.</strong> System architecture. A battery-driven state machine routes camera input to one of two pipelines. Both end in the same step, which names the object and the dominant colour inside its region and speaks the result.</figcaption>
+</figure>
 
-- **Demonstration Video**: [Interactive Hardware Demo Video](https://drive.google.com/file/d/1UOnIgLff9UmnFGvDaFxGuVn7YWzoan8s/view?usp=sharing)
+The board has a limited power budget, so the device runs in one of two modes.
 
----
+**MaxMode** (battery above a threshold). The camera streams continuously, and every 10th frame goes into a buffer. The user points at an object with a pen. A small CNN locates the pen tip, the region around the tip is cropped, and the object in that region is classified and its colour named. The user can ask about one specific object in a cluttered scene.
 
-## System Architecture
-
-![System Block Diagram](../../images/pieye_block.png)
-*Figure 1: End-to-end hardware and software pipeline, illustrating camera capture, interrupt state machine, neural inference, and audio DAC output.*
-
----
-
-## Power-Adaptive Dual-Mode Operation
-
-To manage strict thermal and battery constraints on embedded edge hardware, the system implements an adaptive state machine with two operating modes:
-
-### 1. MinMode (Power-Conservative Interrupt Mode)
-- **Activation**: Automatically engaged when system battery level falls below an established operational threshold.
-- **Workflow**: The system remains in an ultra-low-power idle state until the user triggers a physical switch interrupt. Upon receiving the interrupt, the camera captures a single frame, executes a lightweight TensorFlow object detection model, identifies dominant color clusters within bounding box boundaries, and synthesizes audio descriptions through the DAC.
-
-### 2. MaxMode (Active Interactive Pointer Tracking)
-- **Activation**: Engaged during nominal battery levels.
-- **Workflow**: Continuous video frame streaming into a circular frame buffer. The user points to an object of interest using an ergonomic pointer pen. An interrupt triggers localized frame extraction; a dedicated convolutional neural network identifies the pointer tip coordinates, segments the target region of interest, and executes real-time classification to deliver immediate auditory feedback of the targeted object.
-
----
-
-## Key Engineering Takeaways
-
-- Designed an interrupt-driven embedded system minimizing idle compute consumption by over 60%.
-- Integrated lightweight neural object detection and localized color space analysis on embedded ARM hardware.
-- Delivered an intuitive, hands-on assistive interface providing actionable auditory feedback for visually impaired users.
+**MinMode** (battery below the threshold). The device stays idle until the user presses a button. The interrupt triggers a single capture, a TensorFlow object detector runs on that frame, and the device reports each detected object with the dominant colour inside its box.

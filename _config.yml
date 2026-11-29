@@ -147,7 +147,7 @@ social:
 
 # Analytics
 analytics:
-  provider               :  "false" # false (default), "google", "google-universal", "google-analytics-4", "custom"
+  provider               :  "custom" # false (default), "google", "google-universal", "google-analytics-4", "custom"
   google:
     tracking_id          :
 
@@ -183,6 +183,7 @@ exclude:
   - Rakefile
   - README
   - tmp
+  - images/ECCV2026_Medical_Video_Reasoning_cv.pdf
   - vendor
 keep_files:
   - .git

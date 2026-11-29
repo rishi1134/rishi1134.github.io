@@ -1,0 +1,29 @@
+---
+layout: null
+sitemap: false
+---
+# Pages shared by direct link only: keep out of search indexes and AI crawls.
+User-agent: *
+Disallow: /abacusx/
+Disallow: /assets/videos/abacusx_
+Disallow: /images/abacusx_
+
+# AI training and answer-engine crawlers
+User-agent: GPTBot
+User-agent: ChatGPT-User
+User-agent: OAI-SearchBot
+User-agent: ClaudeBot
+User-agent: Claude-Web
+User-agent: anthropic-ai
+User-agent: Google-Extended
+User-agent: CCBot
+User-agent: PerplexityBot
+User-agent: Bytespider
+User-agent: Applebot-Extended
+User-agent: meta-externalagent
+User-agent: cohere-ai
+Disallow: /abacusx/
+Disallow: /assets/videos/abacusx_
+Disallow: /images/abacusx_
+
+Sitemap: {{ site.url }}/sitemap.xml

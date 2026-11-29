@@ -37,8 +37,10 @@ This project was developed as my undergraduate capstone project in collaboration
 
 ### 1. Imbalance-Aware Loss Formulation
 To counteract gradient suppression from dominant classes, we incorporated class-scaled loss functions (focal / frequency-weighted cross-entropy):
+
 $$L_{\text{cls}} = -\alpha_t (1 - p_t)^\gamma \log(p_t)$$
-where $\alpha_t$ dynamically balances class rarity and $\gamma$ focuses learning on hard, ambiguous logo samples.
+
+where $$\alpha_t$$ dynamically balances class rarity and $$\gamma$$ focuses learning on hard, ambiguous logo samples.
 
 ### 2. Targeted Data Augmentation
 Implemented geometric perspective warping, color jitter, and cut-and-paste logo composition into diverse natural background contexts, significantly enhancing generalization across diverse lighting conditions.
@@ -51,8 +53,12 @@ Implemented geometric perspective warping, color jitter, and cut-and-paste logo 
 
 ## Results & Visualizations
 
-![Capstone Poster](../../images/FYP_Poster.png)
-*Figure 1: Capstone research poster detailing system architecture, loss formulations, and mobile deployment.*
+<figure class="project-figure">
+  <img src="{{ site.baseurl }}/images/FYP_Poster.png" alt="Capstone Poster">
+  <figcaption><strong>Figure 1.</strong> Capstone research poster detailing system architecture, loss formulations, and mobile deployment.</figcaption>
+</figure>
 
-![Detection Results](../../images/fyp_res.png)
-*Figure 2: Qualitative brand logo detection results across cluttered scenes, showing robust localization and classification across varying scales.*
+<figure class="project-figure">
+  <img src="{{ site.baseurl }}/images/fyp_res.png" alt="Detection Results">
+  <figcaption><strong>Figure 2.</strong> Qualitative brand logo detection results across cluttered scenes, showing robust localization and classification across varying scales.</figcaption>
+</figure>

@@ -5,68 +5,58 @@ permalink: /kala/courtcalib
 level: Industry
 year: "2021"
 category: core-cv
-order: 2
+order: 5
 header:
   teaser: /images/courtcalib_out.png
 teaser: /images/courtcalib_out.png
-tags: ["Classical Computer Vision", "Projective Geometry", "Homography", "Cross-Ratio Invariants"]
+tags: ["Projective Geometry", "Homography Estimation", "Camera Calibration", "Sports Analytics"]
 affiliation: "Computer Vision Intern | PlaEye LLC"
-excerpt: "Single-view sports camera calibration algorithm exploiting projective invariants and cross-ratios to reliably estimate planar homographies under severe occlusion and missing court corner keypoints."
+excerpt: "Single-view court calibration for sports analytics. When court corners are occluded or outside the frame, cross-ratios along visible court lines recover the missing landmarks, so the image-to-court homography can still be solved."
 ---
 
-## Overview
+Player tracking, ball trajectories and line calls all need a mapping from image pixels to positions on the court. For a single camera this mapping is a planar homography. I built the calibration step at PlaEye LLC during a computer vision internship. Implementation details are proprietary, so this page covers only the geometry and some example outputs.
 
-Monocular camera calibration is fundamental for automated sports analytics, enabling player tracking, ball trajectory reconstruction, and metric coordinate mapping. However, broadcast camera feeds frequently suffer from severe occlusion caused by players, umpire stands, nets, or non-standard zoom levels where court corners lie entirely outside the field of view.
+## Problem
 
-During my Computer Vision internship at PlaEye LLC, I designed a novel calibration framework that overcomes single-view feature degradation by exploiting projective geometric invariants.
+Image points $$(u, v)$$ and court-model points $$(X, Y)$$ are related by a homography $$H \in \mathbb{R}^{3 \times 3}$$ with 8 degrees of freedom:
 
-*(Note: Proprietary commercial implementation details have been omitted; key mathematical formulations and empirical validation outputs are presented below.)*
+$$
+\begin{bmatrix} u \\ v \\ 1 \end{bmatrix} \sim H \begin{bmatrix} X \\ Y \\ 1 \end{bmatrix}
+$$
 
----
+Solving for $$H$$ requires at least four point correspondences, no three of them collinear. Court corners are the obvious choice. But with a zoomed-in or low-mounted camera, players, the net or the frame edge often hide them, and with too few visible landmarks $$H$$ cannot be determined.
 
-## Problem Statement
+## Recovering hidden landmarks with cross-ratios
 
-Standard camera calibration relies on establishing point correspondences between image coordinates $(u, v)$ and canonical 3D/2D model points $(X, Y)$ to solve the planar homography matrix $H \in \mathbb{R}^{3 \times 3}$:
+The cross-ratio of four collinear points is preserved under perspective projection:
 
-$$\begin{bmatrix} u \\ v \\ 1 \end{bmatrix} \sim H \begin{bmatrix} X \\ Y \\ 1 \end{bmatrix}$$
+$$
+\operatorname{Cr}(A, B; C, D) = \frac{(x_A - x_C)(x_B - x_D)}{(x_B - x_C)(x_A - x_D)}, \qquad \operatorname{Cr}(A, B; C, D) = \operatorname{Cr}(a, b; c, d)
+$$
 
-In extreme broadcast angles or tight zoom levels, the outer court boundary corners are occluded or clipped. Conventional Direct Linear Transformation (DLT) and RANSAC-based keypoint matching break down due to insufficient observable correspondences.
+Here $$A, B, C, D$$ are points on a court line and $$a, b, c, d$$ are their images. Court dimensions are fixed by the ITF rules, so each cross-ratio on the court model is known. If three points on an image line are visible, for example two line intersections and the centre mark, the fourth can be placed in the image even when it is occluded or out of frame. These recovered points add the correspondences needed to solve for $$H$$.
 
----
+## Pipeline
 
-## Methodology: Projective Invariance & Cross-Ratios
+<figure class="project-figure">
+  <img src="{{ site.baseurl }}/images/courtcalib_flow.png" alt="Calibration pipeline flowchart">
+  <figcaption><strong>Figure 1.</strong> Pipeline. The court surface is segmented by colour, court lines and their intersections are extracted, and missing intersections are filled in with cross-ratios. The homography is then solved from four correspondences with the court model.</figcaption>
+</figure>
 
-To address degenerate keypoint visibility, we utilize the fundamental principle of the **Cross-Ratio** of four collinear points $(A, B, C, D)$:
-
-$$\text{Cr}(A, B; C, D) = \frac{(x_A - x_C)(x_B - x_D)}{(x_B - x_C)(x_A - x_D)}$$
-
-A central theorem of projective geometry states that the cross-ratio is **strictly invariant under perspective projection**:
-$$\text{Cr}(A, B; C, D) = \text{Cr}(a, b; c, d)$$
-
-By identifying collinear segment intersections on visible court markings (service lines, singles sidelines, center mark) and computing their invariant ratios against standard ITF court specifications:
-1. We analytically recover virtual landmark points located in occluded or out-of-frame court regions.
-2. The synthesized virtual landmarks provide sufficient non-collinear constraints to reliably solve for the 8 degrees-of-freedom homography matrix $H$.
-3. Non-linear Levenberg-Marquardt refinement minimizes geometric reprojection error across all visible line segments.
-
----
-
-## Calibration Workflow
-
-![Court Calibration Pipeline Flowchart](../../images/courtcalib_flow.png)
-*Figure 1: Procedural workflow for court boundary detection, cross-ratio landmark synthesis, and metric homography estimation.*
-
----
-
-## Experimental Validation & Results
+## Results
 
 ### 1. Canonical Court Calibration
 In standard full-court views, the algorithm automatically extracts court line primitives, matches intersection candidates, and estimates the metric court plane with sub-pixel reprojection accuracy:
 
-![Calibrated Tennis Court](../../images/courtcalib_out.png)
-*Figure 2: Automated court calibration with estimated court boundaries highlighted in blue.*
+<figure class="project-figure project-figure--narrow">
+  <img src="{{ site.baseurl }}/images/courtcalib_out.png" alt="Court model projected onto a broadcast frame">
+  <figcaption><strong>Figure 2.</strong> Broadcast view. The cyan lines are the court model projected into the frame with the estimated homography.</figcaption>
+</figure>
 
 ### 2. Extreme Occlusion & Partial Field-of-View Recovery
-When the camera view is severely cropped or occluded—a scenario where conventional feature-matching pipelines fail completely—the cross-ratio formulation accurately recovers the full court model:
+When the camera view is severely cropped or occluded (a scenario where conventional feature-matching pipelines fail completely), the cross-ratio formulation accurately recovers the full court model:
 
-![Occluded Court Calibration](../../images/courtcalib_out2.png)
-*Figure 3: Calibration under extreme occlusion. Exploiting collinear cross-ratio invariance allows exact metric court estimation despite missing corners.*
+<figure class="project-figure">
+  <img src="{{ site.baseurl }}/images/courtcalib_out2.png" alt="Calibration output on four partial courtside views">
+  <figcaption><strong>Figure 3.</strong> Courtside cameras with partial views, where some court corners are outside the frame. <strong>The yellow lines are the calibrated output</strong>: the court model projected into each image with the estimated homography. Where they line up with the painted court lines, the calibration is correct.</figcaption>
+</figure>

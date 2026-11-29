@@ -1,0 +1,90 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 860 440" width="860" height="440" font-family="Helvetica, Arial, sans-serif">
+  <!-- lanes -->
+  <rect x="200" y="14" width="450" height="160" rx="8" fill="#eff6ff" stroke="#93c5fd"/>
+  <text x="212" y="38" font-size="15" font-weight="700" fill="#1e40af">MaxMode · battery above threshold</text>
+  <rect x="200" y="266" width="450" height="160" rx="8" fill="#fffbeb" stroke="#fcd34d"/>
+  <text x="212" y="290" font-size="15" font-weight="700" fill="#92400e">MinMode · battery below threshold</text>
+
+  <!-- inputs column -->
+  <rect x="14" y="40" width="150" height="66" rx="6" fill="#ffffff" stroke="#334155" stroke-width="1.5"/>
+  <text x="89" y="70" font-size="18" fill="#0f172a" text-anchor="middle">Camera</text>
+  <text x="89" y="92" font-size="14" fill="#475569" text-anchor="middle">RGB frames</text>
+
+  <rect x="14" y="180" width="150" height="80" rx="6" fill="#f1f5f9" stroke="#334155" stroke-width="1.5"/>
+  <text x="89" y="214" font-size="18" fill="#0f172a" text-anchor="middle">Mode selector</text>
+  <text x="89" y="236" font-size="14" fill="#475569" text-anchor="middle">state machine</text>
+
+  <rect x="14" y="334" width="150" height="66" rx="6" fill="#ffffff" stroke="#334155" stroke-width="1.5"/>
+  <text x="89" y="364" font-size="18" fill="#0f172a" text-anchor="middle">Battery</text>
+  <text x="89" y="386" font-size="14" fill="#475569" text-anchor="middle">charge level</text>
+
+  <!-- MaxMode boxes -->
+  <rect x="212" y="58" width="134" height="96" rx="6" fill="#ffffff" stroke="#334155" stroke-width="1.5"/>
+  <text x="279" y="94" font-size="18" fill="#0f172a" text-anchor="middle">Frame</text>
+  <text x="279" y="115" font-size="18" fill="#0f172a" text-anchor="middle">buffer</text>
+  <text x="279" y="138" font-size="14" fill="#475569" text-anchor="middle">every 10th frame</text>
+
+  <rect x="358" y="58" width="134" height="96" rx="6" fill="#ffffff" stroke="#334155" stroke-width="1.5"/>
+  <text x="425" y="94" font-size="18" fill="#0f172a" text-anchor="middle">Pen-tip</text>
+  <text x="425" y="115" font-size="18" fill="#0f172a" text-anchor="middle">detector</text>
+  <text x="425" y="138" font-size="14" fill="#475569" text-anchor="middle">CNN</text>
+
+  <rect x="504" y="58" width="134" height="96" rx="6" fill="#ffffff" stroke="#334155" stroke-width="1.5"/>
+  <text x="571" y="94" font-size="18" fill="#0f172a" text-anchor="middle">ROI crop</text>
+  <text x="571" y="138" font-size="14" fill="#475569" text-anchor="middle">around the tip</text>
+
+  <!-- MinMode boxes -->
+  <rect x="212" y="310" width="134" height="96" rx="6" fill="#ffffff" stroke="#334155" stroke-width="1.5"/>
+  <text x="279" y="346" font-size="18" fill="#0f172a" text-anchor="middle">Button</text>
+  <text x="279" y="367" font-size="18" fill="#0f172a" text-anchor="middle">interrupt</text>
+  <text x="279" y="390" font-size="14" fill="#475569" text-anchor="middle">wakes from idle</text>
+
+  <rect x="358" y="310" width="134" height="96" rx="6" fill="#ffffff" stroke="#334155" stroke-width="1.5"/>
+  <text x="425" y="346" font-size="18" fill="#0f172a" text-anchor="middle">Single</text>
+  <text x="425" y="367" font-size="18" fill="#0f172a" text-anchor="middle">capture</text>
+  <text x="425" y="390" font-size="14" fill="#475569" text-anchor="middle">one frame</text>
+
+  <rect x="504" y="310" width="134" height="96" rx="6" fill="#ffffff" stroke="#334155" stroke-width="1.5"/>
+  <text x="571" y="346" font-size="18" fill="#0f172a" text-anchor="middle">Object</text>
+  <text x="571" y="367" font-size="18" fill="#0f172a" text-anchor="middle">detector</text>
+  <text x="571" y="390" font-size="14" fill="#475569" text-anchor="middle">TensorFlow</text>
+
+  <!-- output column -->
+  <rect x="690" y="150" width="156" height="90" rx="6" fill="#f1f5f9" stroke="#334155" stroke-width="1.5"/>
+  <text x="768" y="184" font-size="18" fill="#0f172a" text-anchor="middle">Label + colour</text>
+  <text x="768" y="206" font-size="14" fill="#475569" text-anchor="middle">dominant colour</text>
+  <text x="768" y="224" font-size="14" fill="#475569" text-anchor="middle">in the region</text>
+
+  <rect x="690" y="290" width="156" height="72" rx="6" fill="#ffffff" stroke="#334155" stroke-width="1.5"/>
+  <text x="768" y="322" font-size="18" fill="#0f172a" text-anchor="middle">Text-to-speech</text>
+  <text x="768" y="344" font-size="14" fill="#475569" text-anchor="middle">to earphone</text>
+
+  <!-- edges -->
+  <g fill="none" stroke="#334155" stroke-width="1.6">
+    <path d="M89,106 V170"/>
+    <path d="M89,334 V270"/>
+    <path d="M164,205 H184 V106 H202"/>
+    <path d="M164,235 H184 V358 H202"/>
+    <path d="M346,106 H348"/>
+    <path d="M492,106 H494"/>
+    <path d="M346,358 H348"/>
+    <path d="M492,358 H494"/>
+    <path d="M638,106 H664 V180 H680"/>
+    <path d="M638,358 H664 V210 H680"/>
+    <path d="M768,240 V280"/>
+  </g>
+  <!-- arrowheads -->
+  <g fill="#334155">
+    <polygon points="89,180 84,169 94,169"/>
+    <polygon points="89,260 84,271 94,271"/>
+    <polygon points="212,106 201,101 201,111"/>
+    <polygon points="212,358 201,353 201,363"/>
+    <polygon points="358,106 347,101 347,111"/>
+    <polygon points="504,106 493,101 493,111"/>
+    <polygon points="358,358 347,353 347,363"/>
+    <polygon points="504,358 493,353 493,363"/>
+    <polygon points="690,180 679,175 679,185"/>
+    <polygon points="690,210 679,205 679,215"/>
+    <polygon points="768,290 763,279 773,279"/>
+  </g>
+</svg>

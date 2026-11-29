@@ -325,3 +325,1134 @@
   font-style: italic;
   margin-bottom: 1.5rem;
 }
+
+/* ==========================================================================
+   PROJECT DETAIL PAGES: FIGURES, TABLES, LINKS
+   ========================================================================== */
+
+.page__content figure.project-figure {
+  display: block;
+  margin: 1.75rem auto 2rem;
+  padding: 0;
+  text-align: center;
+
+  img {
+    display: block;
+    width: 100%;
+    max-width: 100%;
+    height: auto;
+    margin: 0 auto;
+    border-radius: 4px;
+  }
+
+  &--narrow img {
+    max-width: 640px;
+  }
+
+  figcaption {
+    margin: 0.65rem auto 0;
+    max-width: 100%;
+    text-align: left;
+    font-size: 0.82rem;
+    line-height: 1.5;
+    color: #475569;
+    font-family: $sans-serif;
+
+    strong {
+      color: #1e293b;
+    }
+  }
+}
+
+.page__content table.results-table {
+  display: table;
+  width: auto;
+  margin: 1.25rem auto 0.4rem;
+  font-size: 0.85rem;
+  border-collapse: collapse;
+  border-top: 2px solid #1e293b;
+  border-bottom: 2px solid #1e293b;
+
+  th, td {
+    padding: 0.35rem 0.9rem;
+    border: 0;
+    text-align: right;
+    white-space: nowrap;
+  }
+
+  th:first-child, td:first-child {
+    text-align: left;
+  }
+
+  thead th {
+    border-bottom: 1px solid #1e293b;
+    font-weight: 700;
+    background: transparent;
+  }
+
+  tr.is-ours td {
+    font-weight: 700;
+    border-top: 1px solid #94a3b8;
+  }
+
+  tr.group-start td {
+    border-top: 1px solid #cbd5e1;
+  }
+}
+
+.page__content .table-caption {
+  text-align: center;
+  font-size: 0.82rem;
+  color: #475569;
+  margin: 0.25rem auto 2rem;
+  max-width: 640px;
+}
+
+.page__content .project-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin: 0.5rem 0 1.5rem;
+
+  a {
+    text-decoration: none;
+  }
+}
+
+.venue-badge {
+  display: inline-block;
+  font-size: 0.68rem;
+  font-weight: 800;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  padding: 0.15rem 0.5rem;
+  border-radius: 4px;
+  background: #dcfce7;
+  color: #166534;
+  border: 1px solid #86efac;
+  vertical-align: middle;
+}
+
+.page__content .video-embed {
+  width: 100%;
+  margin: 0.75rem 0 2rem;
+
+  /* The theme's FitVids script wraps the iframe in a 16:9 box and positions it. */
+  iframe {
+    border: 0;
+    border-radius: 6px;
+  }
+}
+
+/* ==========================================================================
+   PUBLICATIONS PAGE
+   ========================================================================== */
+
+.pub-list {
+  list-style: none;
+  margin: 1rem 0 2rem;
+  padding: 0;
+}
+
+.pub-item {
+  margin: 0 0 1.4rem;
+  padding: 0 0 1.4rem;
+  border-bottom: 1px solid #e2e8f0;
+  font-size: 0.95rem;
+  line-height: 1.55;
+
+  &:last-child {
+    border-bottom: 0;
+  }
+}
+
+.pub-title {
+  font-weight: 700;
+  color: #0f172a;
+}
+
+.pub-authors {
+  color: #334155;
+
+  .me {
+    font-weight: 700;
+    text-decoration: underline;
+    text-underline-offset: 2px;
+  }
+}
+
+.pub-venue {
+  font-style: italic;
+  color: #475569;
+}
+
+.pub-links {
+  margin-top: 0.35rem;
+  font-size: 0.82rem;
+
+  a {
+    margin-right: 0.75rem;
+  }
+}
+
+.pub-note {
+  font-size: 0.8rem;
+  color: #64748b;
+}
+
+/* Nested sub-sections inside the archived-projects accordion */
+.archive-sub {
+  margin: 0 0 1rem;
+  border: 1px solid #e2e8f0;
+  border-radius: 6px;
+  background: #ffffff;
+
+  &[open] > .archive-sub__summary {
+    border-bottom: 1px solid #e2e8f0;
+  }
+}
+
+.archive-sub__summary {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0.75rem 1rem;
+  font-size: 0.95rem;
+  font-weight: 600;
+  color: #334155;
+  cursor: pointer;
+  user-select: none;
+
+  &::marker, &::-webkit-details-marker {
+    display: none;
+  }
+
+  &::before {
+    content: "\25B8";
+    margin-right: 0.5rem;
+    color: #64748b;
+    transition: transform 0.15s ease;
+  }
+
+  span:first-child {
+    flex: 1;
+  }
+}
+
+.archive-sub[open] > .archive-sub__summary::before {
+  transform: rotate(90deg);
+}
+
+.archive-sub__content {
+  padding: 1rem 1rem 0.25rem;
+}
+
+/* ==========================================================================
+   ABACUSX PAGE (accent palette taken from the product demo video)
+   ========================================================================== */
+
+$ax-ink: #0b0d1f;
+$ax-deep: #1a1640;
+$ax-violet: #7c5cf0;
+$ax-lavender: #a78bfa;
+$ax-serif: "Instrument Serif", "Times New Roman", serif;
+
+.ax {
+  font-family: $sans-serif;
+
+  sup { font-size: 0.6em; color: $ax-lavender; }
+}
+
+.ax-hero {
+  margin: 0 0 1.5rem;
+  padding: 2.5rem 2.25rem 2.25rem;
+  border-radius: 12px;
+  color: #e2e8f0;
+  background:
+    radial-gradient(120% 140% at 100% 100%, rgba(124, 92, 240, 0.45) 0%, rgba(124, 92, 240, 0) 55%),
+    linear-gradient(160deg, $ax-ink 0%, $ax-deep 100%);
+
+  @media (max-width: 680px) { padding: 1.75rem 1.25rem; }
+}
+
+.ax-hero__kicker {
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: $ax-lavender;
+}
+
+.page__content .ax-hero__title,
+.ax-hero__title {
+  margin: 0.25rem 0 0.75rem;
+  padding: 0;
+  border: 0;
+  font-family: $ax-serif;
+  font-weight: 400;
+  font-size: 4rem;
+  line-height: 1;
+  color: #ffffff;
+}
+
+.ax-hero__lede {
+  max-width: 34rem;
+  font-size: 1.2rem;
+  line-height: 1.45;
+  color: #f8fafc;
+  margin-bottom: 0.9rem;
+}
+
+.ax-hero__body {
+  max-width: 36rem;
+  font-size: 0.92rem;
+  line-height: 1.6;
+  color: #a5b0c8;
+  margin-bottom: 1.5rem;
+}
+
+.ax-hero__stat {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  flex-wrap: wrap;
+}
+
+.ax-hero__num {
+  font-family: $ax-serif;
+  font-size: 2.6rem;
+  line-height: 1;
+  color: #ffffff;
+}
+
+.ax-hero__num-label {
+  font-size: 0.82rem;
+  line-height: 1.35;
+  color: #a5b0c8;
+}
+
+.ax-lineup {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1rem;
+  margin: 0 0 2.5rem;
+
+  @media (max-width: 680px) { grid-template-columns: 1fr; }
+}
+
+.page__content a.ax-lineup__item,
+.ax-lineup__item {
+  display: flex;
+  flex-direction: column;
+  padding: 1.1rem 1.25rem;
+  border: 1px solid #e4defc;
+  border-top: 3px solid $ax-violet;
+  border-radius: 8px;
+  background: #faf8ff;
+  color: inherit;
+  text-decoration: none;
+  transition: box-shadow 0.15s ease, transform 0.15s ease;
+
+  &:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 8px 18px rgba(76, 52, 180, 0.12);
+    text-decoration: none;
+  }
+}
+
+.ax-lineup__brand {
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: $ax-violet;
+}
+
+.ax-lineup__name {
+  font-family: $ax-serif;
+  font-size: 1.9rem;
+  line-height: 1.1;
+  color: $ax-ink;
+}
+
+.ax-lineup__desc {
+  margin-top: 0.3rem;
+  font-size: 0.85rem;
+  color: #475569;
+}
+
+.ax-product {
+  margin: 0 0 3rem;
+  padding-top: 0.5rem;
+  scroll-margin-top: 4rem;
+}
+
+.ax-product__head {
+  display: flex;
+  align-items: baseline;
+  gap: 0.6rem;
+  margin-bottom: 0.75rem;
+  padding-bottom: 0.5rem;
+  border-bottom: 1px solid #e4defc;
+}
+
+.ax-product__brand {
+  font-size: 0.8rem;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: $ax-violet;
+}
+
+.page__content .ax-product__name,
+.ax-product__name {
+  margin: 0;
+  padding: 0;
+  border: 0;
+  font-family: $ax-serif;
+  font-weight: 400;
+  font-size: 2.4rem;
+  line-height: 1;
+  color: $ax-ink;
+}
+
+.ax-product__hook {
+  font-size: 1rem;
+  line-height: 1.65;
+  color: #334155;
+  margin-bottom: 1.5rem;
+}
+
+.ax-stats {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 0.75rem;
+  margin: 0 0 1.75rem;
+
+  @media (max-width: 680px) { grid-template-columns: 1fr; }
+}
+
+.ax-stat {
+  padding: 0.9rem 1rem;
+  border-radius: 8px;
+  background: linear-gradient(160deg, $ax-ink 0%, $ax-deep 100%);
+  color: #e2e8f0;
+}
+
+.ax-stat__label {
+  font-size: 0.75rem;
+  color: #a5b0c8;
+}
+
+.ax-stat__value {
+  font-family: $ax-serif;
+  font-size: 2.2rem;
+  line-height: 1.1;
+  color: #ffffff;
+}
+
+.ax-stat__ref {
+  font-size: 0.75rem;
+  color: $ax-lavender;
+}
+
+.ax-figure {
+  margin: 0 0 1.75rem;
+
+  img {
+    display: block;
+    width: 100%;
+    border-radius: 8px;
+  }
+
+  figcaption {
+    margin-top: 0.5rem;
+    font-size: 0.82rem;
+    color: #475569;
+  }
+}
+
+.ax-video {
+  margin: 0 0 1.5rem;
+  border-radius: 10px;
+  overflow: hidden;
+  background: $ax-ink;
+  box-shadow: 0 10px 30px rgba(26, 22, 64, 0.25);
+
+  video {
+    display: block;
+    width: 100%;
+    height: auto;
+  }
+
+  &--pending {
+    aspect-ratio: 16 / 9;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: linear-gradient(160deg, $ax-ink 0%, $ax-deep 100%);
+  }
+}
+
+.ax-video__placeholder {
+  font-family: $ax-serif;
+  font-size: 1.6rem;
+  color: #a5b0c8;
+}
+
+.page__content ol.ax-steps,
+.ax-steps {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  counter-reset: ax-step;
+
+  li {
+    counter-increment: ax-step;
+    margin: 0;
+    padding: 0.35rem 0.7rem;
+    border-radius: 999px;
+    background: #f3f0ff;
+    border: 1px solid #e4defc;
+    font-size: 0.8rem;
+    color: #3b2f7a;
+
+    &::before {
+      content: counter(ax-step) " ";
+      font-weight: 700;
+      color: $ax-violet;
+    }
+
+    strong { color: $ax-ink; }
+  }
+}
+
+.ax-people {
+  padding: 1.25rem 1.5rem;
+  border-radius: 8px;
+  background: #faf8ff;
+  border: 1px solid #e4defc;
+
+  h3 {
+    margin: 0 0 0.5rem;
+    font-family: $ax-serif;
+    font-weight: 400;
+    font-size: 1.6rem;
+    color: $ax-ink;
+  }
+
+  ul {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.4rem 1.75rem;
+  }
+
+  li {
+    margin: 0;
+    font-size: 0.95rem;
+    color: #334155;
+  }
+}
+
+.page__content ol.ax-notes,
+.ax-notes {
+  margin: 1.5rem 0 0;
+  padding-left: 1.25rem;
+  font-size: 0.75rem;
+  color: #64748b;
+
+  li { margin: 0.15rem 0; }
+}
+
+.archive .ax a.ax-lineup__item,
+.archive .ax a.ax-lineup__item:hover,
+.archive .ax a.ax-lineup__item span {
+  text-decoration: none !important;
+}
+
+.ax-figure figcaption {
+  font-family: $sans-serif;
+}
+
+/* SPD Assist uses the teal accent from its own demo video */
+$ax-teal: #2dd4bf;
+$ax-teal-ink: #0f766e;
+$ax-spd-ink: #0b141a;
+$ax-spd-deep: #10262b;
+
+.archive .ax a.ax-lineup__item--spd {
+  border-top-color: $ax-teal;
+  border-color: #ccf2ec;
+  border-top: 3px solid $ax-teal;
+  background: #f4fdfb;
+
+  .ax-lineup__brand { color: $ax-teal-ink; }
+  .ax-lineup__name { font-style: italic; color: $ax-teal-ink; }
+
+  &:hover { box-shadow: 0 8px 18px rgba(15, 118, 110, 0.14); }
+}
+
+.ax-product--spd {
+  .ax-product__head { border-bottom-color: #ccf2ec; }
+  .ax-product__brand { color: $ax-teal-ink; }
+  .ax-product__name em { font-style: italic; color: $ax-teal-ink; }
+
+  .ax-steps li {
+    background: #effcf9;
+    border-color: #ccf2ec;
+    color: #134e4a;
+
+    &::before { color: $ax-teal-ink; }
+  }
+}
+
+.ax-video--spd {
+  background: $ax-spd-ink;
+  box-shadow: 0 10px 30px rgba(16, 38, 43, 0.3);
+}
+
+.ax-intro {
+  font-size: 1.1rem;
+  line-height: 1.55;
+  color: #1e293b;
+  margin: 0 0 1.25rem;
+
+  strong { color: #4c34b4; }
+}
+
+.ax-figure img {
+  background: transparent;
+}
+
+/* ==========================================================================
+   PIPELINE FLOW DIAGRAM (videos + blocks), used on the 3D instruments page
+   ========================================================================== */
+
+.page__content .flow {
+  margin: 1.25rem 0 2rem;
+  padding: 1.25rem;
+  border: 1px solid #e2e8f0;
+  border-radius: 10px;
+  background: #f8fafc;
+  font-family: $sans-serif;
+  text-align: center;
+}
+
+.flow-lanes {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1.25rem;
+}
+
+.flow-lane {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.page__content video.flow-media {
+  display: block;
+  width: 72%;
+  aspect-ratio: 3 / 4;
+  object-fit: cover;
+  border-radius: 6px;
+  background: #0f172a;
+  box-shadow: 0 2px 8px rgba(15, 23, 42, 0.15);
+
+  &.flow-media--wide {
+    width: 100%;
+    aspect-ratio: 16 / 9;
+  }
+}
+
+.flow-label {
+  margin-bottom: 0.4rem;
+  font-size: 0.78rem;
+  font-weight: 700;
+  color: #1e293b;
+
+  span {
+    display: block;
+    font-weight: 400;
+    color: #64748b;
+  }
+
+  &--below { margin: 0.4rem 0 0; }
+  &--center { margin-top: 0; }
+}
+
+.flow-node {
+  width: 100%;
+  padding: 0.55rem 0.6rem;
+  border: 1.5px solid #334155;
+  border-radius: 6px;
+  background: #ffffff;
+  font-size: 0.88rem;
+  font-weight: 700;
+  line-height: 1.3;
+  color: #0f172a;
+
+  small {
+    display: block;
+    margin-top: 0.15rem;
+    font-size: 0.72rem;
+    font-weight: 400;
+    color: #475569;
+  }
+
+  &--out { background: #f1f5f9; }
+
+  &--model {
+    border-color: #2563eb;
+    background: #eff6ff;
+    color: #1e3a8a;
+  }
+
+  &--blender {
+    border-color: #d97706;
+    background: #fffbeb;
+    color: #78350f;
+  }
+
+  &--wide { width: 100%; }
+}
+
+.flow-arrow {
+  position: relative;
+  width: 100%;
+  height: 26px;
+
+  &::before {
+    content: "";
+    position: absolute;
+    left: 50%;
+    top: 0;
+    bottom: 7px;
+    width: 1.6px;
+    margin-left: -0.8px;
+    background: #334155;
+  }
+
+  &::after {
+    content: "";
+    position: absolute;
+    left: 50%;
+    bottom: 0;
+    margin-left: -5px;
+    border-left: 5px solid transparent;
+    border-right: 5px solid transparent;
+    border-top: 8px solid #334155;
+  }
+
+  span {
+    position: absolute;
+    left: calc(50% + 10px);
+    top: 50%;
+    transform: translateY(-50%);
+    font-size: 0.72rem;
+    font-weight: 600;
+    color: #475569;
+  }
+}
+
+.flow-merge {
+  display: block;
+  width: 100%;
+  height: 36px;
+}
+
+.flow-arrowhead {
+  width: 0;
+  height: 0;
+  margin: -1px auto 0;
+  border-left: 5px solid transparent;
+  border-right: 5px solid transparent;
+  border-top: 8px solid #334155;
+}
+
+.page__content .model-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 0.75rem;
+  margin: 1rem 0 2rem;
+
+  @media (max-width: 680px) { grid-template-columns: 1fr; }
+
+  figure {
+    margin: 0;
+  }
+
+  video {
+    display: block;
+    width: 100%;
+    aspect-ratio: 16 / 9;
+    object-fit: cover;
+    border-radius: 6px;
+    background: #9fbccb;
+  }
+
+  figcaption {
+    margin-top: 0.35rem;
+    text-align: center;
+    font-size: 0.82rem;
+    font-family: $sans-serif;
+    color: #334155;
+  }
+}
+
+/* Vertical connector that grows so both lanes reach the merge line */
+.flow-stem {
+  flex: 1 1 auto;
+  min-height: 8px;
+  width: 1.6px;
+  background: #334155;
+}
+
+.flow-lane + .flow-lane .flow-label--below {
+  margin-bottom: 0;
+}
+
+/* ==========================================================================
+   HORIZONTAL PIPELINE (3D asset generation page)
+   Rows have equal height so connectors meet exactly at the row centres.
+   ========================================================================== */
+
+$hf-line: #334155;
+$hf-gap: 2.4rem;
+
+.page__content .hflow-wrap {
+  margin: 1.25rem 0 2rem;
+  padding: 1rem 0.9rem 1.9rem;
+  border: 1px solid #e2e8f0;
+  border-radius: 10px;
+  background: #f8fafc;
+  overflow-x: auto;
+
+  @media (min-width: 1024px) { margin-right: -12rem; }
+
+  /* Mid-size screens: shrink the diagram slightly so it fits without scrolling */
+  @media (min-width: 1024px) and (max-width: 1279px) {
+    .hflow { zoom: 0.86; }
+  }
+}
+
+.hflow {
+  display: grid;
+  min-width: 790px;
+  grid-template-columns: 72px 16px minmax(92px, 1.3fr) 16px 72px 28px 16px minmax(78px, 1fr) 30px minmax(84px, 1fr) 16px 171px;
+  grid-template-rows: 1fr 1fr;
+  grid-template-areas:
+    "v1 a1 p1 l1 l1 m1 x n c bl d f"
+    "v2 a2 p2 b2 o2 m2 x n c bl d f";
+  row-gap: $hf-gap;
+  align-items: center;
+  font-family: $sans-serif;
+  text-align: center;
+}
+
+/* Video tiles: all the same size; captions sit below without shifting the centre line */
+.hflow-tile {
+  position: relative;
+  justify-self: center;
+
+  video {
+    display: block;
+    width: 72px;
+    height: 96px;
+    object-fit: cover;
+    border-radius: 4px;
+    background: #0f172a;
+  }
+
+  span {
+    position: absolute;
+    top: 100%;
+    left: 50%;
+    width: 96px;
+    margin-left: -48px;
+    padding-top: 0.2rem;
+    font-size: 0.64rem;
+    line-height: 1.2;
+    color: #475569;
+  }
+}
+
+/* Final output keeps the full 16:9 render at the same height as the other tiles */
+.hflow-tile--wide video {
+  width: 171px;
+  background: #9fbccb;
+}
+
+/* Final output tile spans both rows */
+.hflow > .hflow-tile[style*="grid-area: f"] {
+  align-self: center;
+}
+
+.hflow-node {
+  padding: 0.5rem 0.35rem;
+  border: 1.5px solid $hf-line;
+  border-radius: 6px;
+  background: #ffffff;
+  font-size: 0.74rem;
+  font-weight: 700;
+  line-height: 1.25;
+  color: #0f172a;
+
+  small {
+    display: block;
+    margin-top: 0.15rem;
+    font-size: 0.64rem;
+    font-weight: 400;
+    color: #475569;
+  }
+
+  &--model {
+    border-color: #2563eb;
+    background: #eff6ff;
+    color: #1e3a8a;
+  }
+
+  &--blender {
+    border-color: #d97706;
+    background: #fffbeb;
+    color: #78350f;
+  }
+}
+
+/* Horizontal arrow */
+.hflow-arrow {
+  position: relative;
+  align-self: center;
+  height: 12px;
+
+  &::before {
+    content: "";
+    position: absolute;
+    left: 0;
+    right: 6px;
+    top: 50%;
+    height: 1.6px;
+    margin-top: -0.8px;
+    background: $hf-line;
+  }
+
+  &::after {
+    content: "";
+    position: absolute;
+    right: 0;
+    top: 50%;
+    margin-top: -5px;
+    border-top: 5px solid transparent;
+    border-bottom: 5px solid transparent;
+    border-left: 8px solid $hf-line;
+  }
+
+  span {
+    position: absolute;
+    left: 50%;
+    bottom: 100%;
+    transform: translateX(-50%);
+    margin-bottom: 2px;
+    font-size: 0.6rem;
+    color: #475569;
+  }
+}
+
+/* Plain horizontal line (row 1 runs past the mask column to the join) */
+.hflow-line {
+  align-self: center;
+  height: 1.6px;
+  background: $hf-line;
+}
+
+/* Join: each row brings a line to the column centre, and a vertical line meets in the middle */
+.hflow-join {
+  position: relative;
+  align-self: stretch;
+
+  &::before {
+    content: "";
+    position: absolute;
+    left: 0;
+    width: 50%;
+    top: 50%;
+    height: 1.6px;
+    margin-top: -0.8px;
+    background: $hf-line;
+  }
+
+  &::after {
+    content: "";
+    position: absolute;
+    left: 50%;
+    width: 1.6px;
+    margin-left: -0.8px;
+    background: $hf-line;
+  }
+
+  &--top::after {
+    top: 50%;
+    bottom: calc(#{$hf-gap} / -2);
+  }
+
+  &--bottom::after {
+    top: calc(#{$hf-gap} / -2);
+    bottom: 50%;
+  }
+}
+
+/* The arrow leaving the join starts at the column centre */
+.hflow > .hflow-arrow[style*="grid-area: x"] {
+  margin-left: -15px;
+}
+
+/* Generated assets: large, stacked */
+.page__content .model-stack {
+  margin: 1rem 0 2rem;
+
+  figure {
+    margin: 0 0 1.5rem;
+  }
+
+  video {
+    display: block;
+    width: 100%;
+    aspect-ratio: 16 / 9;
+    object-fit: cover;
+    border-radius: 8px;
+    background: #9fbccb;
+  }
+
+  figcaption {
+    margin-top: 0.4rem;
+    text-align: center;
+    font-size: 0.88rem;
+    font-family: $sans-serif;
+    color: #334155;
+  }
+}
+
+/* Generated assets: real-instrument photo beside each render */
+.page__content .model-stack figure.asset-row {
+  display: grid;
+  grid-template-columns: 22% 1fr;
+  grid-template-areas:
+    "cap cap"
+    "ref render";
+  column-gap: 0.75rem;
+  align-items: start;
+  margin: 0 0 1.75rem;
+
+  @media (max-width: 600px) {
+    grid-template-columns: 1fr;
+    grid-template-areas: "cap" "render" "ref";
+    row-gap: 0.5rem;
+
+    .asset-ref { max-width: 160px; }
+  }
+
+  figcaption {
+    grid-area: cap;
+    margin: 0 0 0.4rem;
+    text-align: left;
+    font-size: 0.95rem;
+    font-weight: 700;
+    color: #1e293b;
+  }
+}
+
+.asset-ref,
+.asset-render {
+  span {
+    display: block;
+    margin-top: 0.3rem;
+    font-size: 0.72rem;
+    color: #64748b;
+    font-family: $sans-serif;
+  }
+}
+
+.asset-ref {
+  grid-area: ref;
+
+  img {
+    display: block;
+    width: 100%;
+    aspect-ratio: 1 / 1;
+    object-fit: contain;
+    background: #ffffff;
+    border: 1px solid #e2e8f0;
+    border-radius: 6px;
+  }
+}
+
+.asset-render {
+  grid-area: render;
+}
+
+/* AbacuSx demos are embedded from Google Drive (kept out of the public repo) */
+.ax-video iframe {
+  display: block;
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  height: auto;
+  border: 0;
+}
+
+/* Click-to-play cover for the Drive-hosted demos */
+.ax-facade {
+  position: relative;
+  display: block;
+  width: 100%;
+  padding: 0;
+  border: 0;
+  background: #0b0d1f;
+  cursor: pointer;
+
+  img {
+    display: block;
+    width: 100%;
+    aspect-ratio: 16 / 9;
+    object-fit: cover;
+  }
+}
+
+.ax-facade__play {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 72px;
+  height: 72px;
+  margin: -36px 0 0 -36px;
+  border-radius: 50%;
+  background: rgba(15, 13, 40, 0.72);
+  box-shadow: 0 4px 18px rgba(0, 0, 0, 0.35);
+  transition: transform 0.15s ease, background 0.15s ease;
+
+  &::after {
+    content: "";
+    position: absolute;
+    left: 29px;
+    top: 22px;
+    border-top: 14px solid transparent;
+    border-bottom: 14px solid transparent;
+    border-left: 22px solid #ffffff;
+  }
+}
+
+.ax-facade:hover .ax-facade__play,
+.ax-facade:focus-visible .ax-facade__play {
+  transform: scale(1.08);
+  background: rgba(124, 92, 240, 0.9);
+}
+
+.ax-video--spd .ax-facade:hover .ax-facade__play,
+.ax-video--spd .ax-facade:focus-visible .ax-facade__play {
+  background: rgba(15, 118, 110, 0.9);
+}

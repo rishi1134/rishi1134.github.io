@@ -1,25 +1,22 @@
 ---
 title: "Traffic Light Automation using Reinforcement Learning for Emergency Vehicles"
 collection: talks
+group: coursework
 permalink: /talks/rl
 level: Graduate
 year: "2024"
 category: exploratory
-order: 3
+order: 5
 header:
   teaser: /images/rl1.png
 teaser: /images/rl1.png
-tags: ["Reinforcement Learning", "SUMO Simulation", "Deep Q-Networks", "Traffic Optimization"]
-affiliation: "Reinforcement Learning Coursework | University at Buffalo"
+tags: ["Reinforcement Learning", "DQN", "SUMO Simulation"]
+affiliation: "Reinforcement Learning course project | University at Buffalo"
 codeurl: "https://github.com/rishi1134/rl-final"
-excerpt: "Automated urban traffic signal control using Deep Reinforcement Learning (DQN, DDQN, A2C) in SUMO-RL to minimize emergency vehicle response times while preventing congestion cascade."
+excerpt: "Traffic-signal control framed as an MDP in SUMO-RL. Tabular and deep RL agents (SARSA, Q-learning, DQN, DDQN, A2C) are compared on clearing emergency vehicles without stalling regular traffic."
 ---
 
-## Overview
-
-Emergency response efficiency directly correlates with survival rates in critical incidents. Conventional actuated traffic signals operate on localized static loops, failing to dynamically clear green waves for approaching emergency vehicles.
-
-In this project, we formulate urban traffic signal scheduling as a **Markov Decision Process (MDP)** and train adaptive agents in a microscopic multi-lane simulation environment (**SUMO-RL**). We benchmark multiple reinforcement learning algorithms—including SARSA, tabular Q-Learning, Deep Q-Networks (DQN), Double DQN (DDQN), and Advantage Actor-Critic (A2C)—evaluating their capability to minimize emergency vehicle transit latency without triggering congestion collapse across civilian traffic.
+Fixed-cycle traffic signals do not react when an ambulance approaches. In this course project we framed signal control at one intersection as a Markov decision process and trained agents in SUMO-RL to give emergency vehicles priority without building long queues for everyone else. We compared SARSA, tabular Q-learning, DQN, Double DQN and A2C.
 
 - **Source Code**: [GitHub Repository (rishi1134/rl-final)](https://github.com/rishi1134/rl-final)
 - **Reference Baseline**: [Diagnosing Reinforcement Learning for Traffic Signal Control (Ault & Benton, 2019)](https://arxiv.org/abs/1905.04716)
@@ -28,14 +25,18 @@ In this project, we formulate urban traffic signal scheduling as a **Markov Deci
 
 ## Environment Setup & MDP Formulation
 
-![SUMO Simulation Environment](../../images/rl1.png)
-*Figure 1: Multi-lane intersection simulation environment in SUMO-RL with emergency vehicle arrivals and phase controllers.*
+<figure class="project-figure">
+  <img src="{{ site.baseurl }}/images/rl1.png" alt="Changes to the baseline SUMO-RL environment">
+  <figcaption><strong>Figure 1.</strong> Changes we made to the baseline environment (left: original definitions from Ault &amp; Benton; right: our modified state, reward and action).</figcaption>
+</figure>
 
 - **State Space**: Normalized queue lengths per lane, one-hot phase identifiers, and binary indicators for emergency vehicle presence in approach lanes.
 - **Action Space**: Discrete phase selection (hold current green phase vs. advance to next phase with mandatory yellow transition).
 - **Reward Function**: Composite penalty:
-$$R_t = - \sum_{i} w_i \cdot q_i(t) - \beta \cdot \max_{j \in \text{emergency}} (\tau_j)$$
-penalizing cumulative queue lengths $q_i$ while applying heavy priority weighting $\beta$ to emergency vehicle wait times $\tau_j$.
+
+  $$R_t = - \sum_{i} w_i \cdot q_i(t) - \beta \cdot \max_{j \in \text{emergency}} (\tau_j)$$
+
+  penalizing cumulative queue lengths $$q_i$$ while applying heavy priority weighting $$\beta$$ to emergency vehicle wait times $$\tau_j$$.
 
 ---
 
@@ -50,7 +51,7 @@ The baseline controller operates on a static 42-second green / 2-second yellow c
 </video>
 
 ### 2. Deep Q-Network (DQN)
-Trained with experience replay buffer (size 500), batch size 32, discount factor $\gamma = 0.99$, and $\epsilon$-greedy exploration:
+Trained with experience replay buffer (size 500), batch size 32, discount factor $$\gamma = 0.99$$, and $$\epsilon$$-greedy exploration:
 
 <video controls width="100%" height="auto" title="DQN Controller">
     <source src="{{ site.baseurl }}/assets/videos/dqn.mp4" type="video/mp4">

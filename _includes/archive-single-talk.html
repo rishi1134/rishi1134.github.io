@@ -26,7 +26,7 @@
         {% else %}
           "{{ teaser | prepend: "/images/" | prepend: base_path }}"
         {% endif %}
-        alt="{{ title }}" loading="lazy">
+        alt="{{ title | strip_html }}" loading="lazy"{% if post.teaser_fit %} style="object-fit: {{ post.teaser_fit }}; background: #fff;"{% endif %}>
     </a>
   </div>
   {% endif %}
@@ -39,6 +39,10 @@
         <span class="level-badge level-badge--undergrad"><i class="fas fa-user-graduate"></i> Undergraduate (B.Tech)</span>
       {% elsif post.level == "Industry" %}
         <span class="level-badge level-badge--industry"><i class="fas fa-briefcase"></i> Industry R&D</span>
+      {% endif %}
+
+      {% if post.venue_badge %}
+        <span class="venue-badge">{{ post.venue_badge }}</span>
       {% endif %}
 
       {% if post.year %}
@@ -80,7 +84,12 @@
       </a>
       {% if post.paperurl %}
       <a href="{{ post.paperurl }}" class="project-btn" target="_blank" rel="noopener noreferrer">
-        <i class="fas fa-file-pdf fa-fw" aria-hidden="true"></i> Report / Paper
+        <i class="fas fa-file-pdf fa-fw" aria-hidden="true"></i> {{ post.paperlabel | default: "Report / Paper" }}
+      </a>
+      {% endif %}
+      {% if post.posterurl %}
+      <a href="{{ base_path }}{{ post.posterurl }}" class="project-btn" target="_blank" rel="noopener noreferrer">
+        <i class="fas fa-image fa-fw" aria-hidden="true"></i> Poster
       </a>
       {% endif %}
       {% if post.codeurl %}

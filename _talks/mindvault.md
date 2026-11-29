@@ -1,31 +1,28 @@
 ---
 title: "MindVault: Context-Aware AI Knowledge Retrieval"
 collection: talks
+group: coursework
 permalink: /talks/vault
 level: Graduate
 year: "2024"
 category: exploratory
-order: 4
+order: 6
 header:
   teaser: /images/mindvault_teaser.jpg
 teaser: /images/mindvault_teaser.jpg
-tags: ["Natural Language Processing", "Information Retrieval", "Semantic Search", "UBHacking Winner"]
-affiliation: "UBHacking 2024 (Winner - Best AI/ML Project)"
+tags: ["Semantic Search", "Text Embeddings", "Hackathon"]
+affiliation: "UBHacking 2024, Best AI/ML Project | team project"
 codeurl: "https://github.com/rathi-yash/MindVault-AI-Bookmarker"
-excerpt: "Context-aware AI bookmark management system utilizing natural language embeddings and semantic similarity to automate webpage topic extraction, contextual categorization, and conversational search."
+excerpt: "A browser extension that summarises and embeds each saved page, so bookmarks can be found by describing what the page was about. Won Best AI/ML Project at UBHacking 2024."
 ---
-
-## Overview
 
 <div class="academic-callout">
-  <strong>🏆 Award: Winner of Best AI/ML Project</strong> at UBHacking 2024 (out of 500+ hackathon participants).
+  <strong>Best AI/ML Project</strong>, UBHacking 2024.
 </div>
 
-MindVault is an intelligent browser extension designed to eliminate information fragmentation in personal web navigation. Unlike conventional browser bookmarks that rely on rigid folder hierarchies and uninformative page titles, MindVault leverages natural language processing and semantic embeddings to automatically analyze, summarize, categorize, and index web pages as users browse.
+Browser bookmarks are found by title or folder, which works poorly a few weeks after saving a page. MindVault is a browser extension, built by our team at UBHacking 2024, that indexes pages by their content instead.
 
-- **Source Code**: [GitHub Repository (rathi-yash/MindVault-AI-Bookmarker)](https://github.com/rathi-yash/MindVault-AI-Bookmarker)
-
----
+- **Code:** [github.com/rathi-yash/MindVault-AI-Bookmarker](https://github.com/rathi-yash/MindVault-AI-Bookmarker)
 
 ## Core Technical Features
 

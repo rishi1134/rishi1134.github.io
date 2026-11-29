@@ -9,59 +9,49 @@ order: 4
 header:
   teaser: /images/ocn_block.png
 teaser: /images/ocn_block.png
-tags: ["Free-Space Optics", "Embedded Telemetry", "V2V Communication", "Protocol Design"]
+tags: ["Free-Space Optics", "Embedded Systems", "Link-Layer Protocols"]
 affiliation: "Optical Communication Networks (ECE4005) | VIT"
-excerpt: "Line-of-sight Free-Space Optical (FSO) vehicle-to-vehicle communication system featuring a custom error-resilient framing protocol, bit stuffing, and stop-and-wait telemetry transmission."
+excerpt: "A laser-and-photodetector link that sends braking, lane-change and speed messages between vehicles, using a 17-bit frame with bit stuffing and stop-and-wait retransmission."
 ---
-
-## Overview
 
 Radio frequency (RF) bands utilized for vehicular communications face increasing spectrum congestion and susceptibility to electromagnetic interference. Free-Space Optics (FSO) offers an alternative, highly directional line-of-sight communication medium with high data integrity.
 
 In this project, developed for *ECE4005 - Optical Communication Networks* at Vellore Institute of Technology, I designed and prototyped an end-to-end Free-Space Optical Vehicle-to-Vehicle (V2V) telemetry system from scratch, complete with custom transceivers, a physical-layer framing protocol, and error-recovery mechanisms.
 
----
+## Hardware
 
-## System Architecture
+<figure class="project-figure">
+  <img src="{{ site.baseurl }}/images/ocn_block.png" alt="Transmitter and receiver block diagram">
+  <figcaption><strong>Figure 1.</strong> Transmitter and receiver block diagram.</figcaption>
+</figure>
 
-![System Block Diagram](../../images/ocn_block.png)
-*Figure 1: Transmitter and receiver hardware architecture for optical vehicle telemetry.*
+**Transmitter.** A microcontroller reads the braking state, the lane-change indicator and the speed, packs them into a frame, and switches a laser diode on and off.
 
----
+<figure class="project-figure project-figure--narrow">
+  <img src="{{ site.baseurl }}/images/ocn_cir1.png" alt="Laser transmitter circuit">
+  <figcaption><strong>Figure 2.</strong> Laser transmitter and driver stage.</figcaption>
+</figure>
 
-## Hardware Implementation
+**Receiver.** A photodetector and threshold stage recover the bit stream, and a second microcontroller synchronises on frames and decodes them.
 
-### 1. Transmitter Circuit
-Input telemetry (braking status, lane-change indicators, speed) is collected from vehicle control interfaces, framed by an embedded microcontroller, and modulated onto a collimated laser diode transmitter.
+<figure class="project-figure project-figure--narrow">
+  <img src="{{ site.baseurl }}/images/ocn_cir2.png" alt="Optical receiver circuit">
+  <figcaption><strong>Figure 3.</strong> Optical receiver with signal conditioning.</figcaption>
+</figure>
 
-![Transmitter Circuit](../../images/ocn_cir1.png)
-*Figure 2: Laser transmitter circuit schematic and driver stage.*
+## Protocol
 
-### 2. Receiver Circuit
-A high-sensitivity photodetector array receives the modulated optical signal, applies thresholding to resolve binary pulses, and passes the bitstream to the receiver microcontroller for frame synchronization and telemetry decoding.
+Each frame is 17 bits: a 4-bit header (`1011`), 9 data bits, and a 4-bit trailer (`1010`). The data bits are 1 bit for lane change (left/right), 1 bit for braking, and 7 bits for speed (0–127 km/h).
 
-![Receiver Circuit](../../images/ocn_cir2.png)
-*Figure 3: Optical receiver circuit schematic with signal conditioning.*
+<figure class="project-figure project-figure--narrow">
+  <img src="{{ site.baseurl }}/images/ocn_frame.png" alt="17-bit frame layout">
+  <figcaption><strong>Figure 4.</strong> Frame layout.</figcaption>
+</figure>
 
----
+- **Bit stuffing** keeps the header and trailer patterns from appearing inside the data, so the receiver does not lock onto a false frame boundary.
+- **Stop-and-wait ARQ.** The sender waits for an optical ACK and resends the frame after a 1.5 s timeout. If bits are lost, the receiver resynchronises on the next header.
 
-## Protocol Design & Synchronization
-
-### Frame Structure
-A custom 17-bit frame was designed to balance throughput with error recovery over optical channels:
-- **Header**: 4 bits (`1011`)
-- **Data Payload**: 9 bits:
-  - Lane change indicator: 1 bit (Left / Right)
-  - Braking alert: 1 bit (Active / Inactive)
-  - Vehicle speed: 7 bits (0 – 127 km/h range)
-- **Trailer**: 4 bits (`1010`)
-
-![Frame Structure](../../images/ocn_frame.png)
-*Figure 4: 17-bit optical telemetry packet structure.*
-
-### Error Recovery & Bit Stuffing
-- **Bit Stuffing**: Implemented bit-stuffing rules to ensure that reserved header and trailer flag sequences do not appear within the data payload, preventing false synchronization.
-- **Stop-and-Wait ARQ**: Sender transmits a frame and waits for an optical acknowledgment (ACK). If no ACK is received within a 1.5-second timeout window, the frame is retransmitted. The receiver dynamically resynchronizes to the next incoming frame using header flag detection if intermediate bits are dropped.
-
-![Bit Stuffing and Output Waveforms](../../images/ocn_op.jpg)
-*Figure 5: Oscilloscope traces showing transmitted and received optical pulse streams under synchronization.*
+<figure class="project-figure project-figure--narrow">
+  <img src="{{ site.baseurl }}/images/ocn_op.jpg" alt="Oscilloscope traces of transmitted and received pulses">
+  <figcaption><strong>Figure 5.</strong> Oscilloscope traces of the transmitted and received pulse trains.</figcaption>
+</figure>

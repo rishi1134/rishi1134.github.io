@@ -13,3 +13,7 @@ node_modules
 package-lock.json
 
 vendor
+# Unpublished manuscripts: never commit or serve
+images/ECCV2026_Medical_Video_Reasoning_cv.pdf
+*:Zone.Identifier
+*Zone.Identifier

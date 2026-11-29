@@ -1,11 +1,12 @@
 ---
 title: "Wiki Retrieval Chatbot"
 collection: talks
+group: coursework
 permalink: /talks/wikibot
 level: Graduate
 year: "2024"
 category: exploratory
-order: 5
+order: 7
 header:
   teaser: /images/wikibot_teaser.png
 teaser: /images/wikibot_teaser.png
@@ -25,8 +26,10 @@ This project was developed as part of *CSE 4/535 - Introduction to Information R
 
 ## Architecture & Pipeline
 
-![Wiki Bot Architecture](../../images/wikibot_teaser.png)
-*Figure 1: End-to-end Information Retrieval and conversational response pipeline.*
+<figure class="project-figure">
+  <img src="{{ site.baseurl }}/images/wikibot_teaser.png" alt="Wiki Bot Architecture">
+  <figcaption><strong>Figure 1.</strong> End-to-end Information Retrieval and conversational response pipeline.</figcaption>
+</figure>
 
 1. **Document Scraping & Normalization**: Automated scraping of multi-domain Wikipedia articles with text cleaning, stop-word elimination, and lemmatization.
 2. **Inverted Indexing & Term Weighting**: Built an inverted index employing TF-IDF and BM25 relevance scoring algorithms to rank candidate document passages.

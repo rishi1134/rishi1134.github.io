@@ -9,8 +9,14 @@ main:
     # url: /multipanna/
     url: /files/Portfolio_CV.pdf
 
+  - title: "Papers"
+    url: /kagaj/
+
   - title: "Projects"
     url: /kala/
+
+  - title: "AbacuSx"
+    url: /abacusx/
         
   # - title: "Dumb Ideas"
   #   url: /dumb/

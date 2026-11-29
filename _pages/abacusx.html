@@ -1,0 +1,143 @@
+---
+layout: archive
+title: "AbacuSx"
+permalink: /abacusx/
+author_profile: true
+sitemap: false
+noindex: true
+---
+
+{% include base_path %}
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif&display=swap" rel="stylesheet">
+
+<style>.archive > .page__title { display: none; }</style>
+
+<div class="ax">
+
+  <p class="ax-intro">I serve as <strong>technical lead</strong> of AbacuSx, a project in the <a href="https://medicine.buffalo.edu/departments/surgery/research/darts.html">DARTS Lab</a> at the University at Buffalo, responsible for its technical direction from the vision models to the product apps.</p>
+
+  <section class="ax-hero">
+    <h2 class="ax-hero__title">AbacuSx</h2>
+    <p class="ax-hero__lede">An instrument inventory management system that helps perioperative staff run operating rooms more efficiently and protects patients by preventing retained surgical items.</p>
+    <div class="ax-hero__stat">
+      <span class="ax-hero__num">2,000–4,000</span>
+      <span class="ax-hero__num-label">retained-surgical-item cases a year<br>in the US (estimate)<sup>1</sup></span>
+    </div>
+  </section>
+
+  <nav class="ax-lineup" aria-label="AbacuSx products">
+    <a class="ax-lineup__item" href="#or-assist">
+      <span class="ax-lineup__brand">AbacuSx</span>
+      <span class="ax-lineup__name">OR Assist</span>
+      <span class="ax-lineup__desc">Instrument counting in the operating room</span>
+    </a>
+    <a class="ax-lineup__item ax-lineup__item--spd" href="#spd-assist">
+      <span class="ax-lineup__brand">AbacuSx</span>
+      <span class="ax-lineup__name">SPD Assist</span>
+      <span class="ax-lineup__desc">Instrument tracking and tray assembly in sterile processing</span>
+    </a>
+  </nav>
+
+  <section class="ax-product" id="or-assist">
+    <div class="ax-product__head">
+      <span class="ax-product__brand">AbacuSx</span>
+      <h2 class="ax-product__name">OR Assist</h2>
+    </div>
+    <p class="ax-product__hook">Every instrument has to be accounted for before the patient is closed. Today two surgical techs count each tray by hand, and errors still slip through. OR Assist counts the tray from a few phone photos. A calibrated uncertainty estimate sends only the instruments the model is unsure about to the tech, who reviews those instead of the whole tray.</p>
+
+    <div class="ax-stats">
+      <div class="ax-stat">
+        <div class="ax-stat__label">Time to count</div>
+        <div class="ax-stat__value">6–8 s</div>
+        <div class="ax-stat__ref">manual count: 3–4 min</div>
+      </div>
+      <div class="ax-stat">
+        <div class="ax-stat__label">Accuracy<sup>2</sup></div>
+        <div class="ax-stat__value">99.91%</div>
+        <div class="ax-stat__ref">manual count: 99.98%<sup>3</sup></div>
+      </div>
+      <div class="ax-stat">
+        <div class="ax-stat__label">Tested in</div>
+        <div class="ax-stat__value">15</div>
+        <div class="ax-stat__ref">live operating rooms</div>
+      </div>
+    </div>
+
+    <figure class="ax-figure">
+      <img src="{{ base_path }}/images/abacusx_today_vs_or.png" alt="A manual instrument count today next to OR Assist output with numbered instruments">
+      <figcaption>Left: a count today, done by hand against a paper sheet. Right: OR Assist output, with every instrument localised, numbered and named.</figcaption>
+    </figure>
+
+    <div class="ax-video">
+      <button type="button" class="ax-facade" data-src="https://drive.google.com/file/d/11XXAYNzQ9rB3gXu_jj3GWizxJBDa1BnF/preview" data-title="AbacuSx OR Assist demo" aria-label="Play the AbacuSx OR Assist demo">
+        <img src="{{ base_path }}/images/abacusx_or_poster.jpg" alt="AbacuSx OR Assist demo, first slide">
+        <span class="ax-facade__play" aria-hidden="true"></span>
+      </button>
+    </div>
+
+    <ol class="ax-steps">
+      <li><strong>Capture</strong> loose and racked instruments</li>
+      <li><strong>Count</strong> with a risk score per detection</li>
+      <li><strong>Check names</strong> one by one</li>
+      <li><strong>Check racks</strong> one by one</li>
+      <li><strong>Self-refine</strong> high-risk regions</li>
+      <li><strong>Review</strong> only what is still uncertain</li>
+      <li><strong>Sign off</strong> on the auto-filled count sheet</li>
+    </ol>
+  </section>
+
+  <section class="ax-product ax-product--spd" id="spd-assist">
+    <div class="ax-product__head">
+      <span class="ax-product__brand">AbacuSx</span>
+      <h2 class="ax-product__name"><em>SPD Assist</em></h2>
+    </div>
+    <p class="ax-product__hook">Before every case, the sterile processing department rebuilds each instrument tray against its count sheet. If a tray leaves without matching its sheet, the gap is found in the operating room and surgery waits. SPD Assist recognises each instrument live as the technician picks it up and fills in a digital count sheet, so there is no manual check-off. When the model is unsure, it asks the technician instead of guessing.</p>
+
+    <div class="ax-video ax-video--spd">
+      <button type="button" class="ax-facade" data-src="https://drive.google.com/file/d/1IWWTflVQRpgeWP18GgTjLH_Y8vzjyaSE/preview" data-title="AbacuSx SPD Assist demo" aria-label="Play the AbacuSx SPD Assist demo">
+        <img src="{{ base_path }}/images/abacusx_spd_poster.jpg" alt="AbacuSx SPD Assist demo, first slide">
+        <span class="ax-facade__play" aria-hidden="true"></span>
+      </button>
+    </div>
+
+    <ol class="ax-steps">
+      <li><strong>Recognise</strong> the instrument in the hand</li>
+      <li><strong>Record</strong> it on the digital count sheet</li>
+      <li><strong>Review</strong> picks where the model's votes disagree</li>
+    </ol>
+  </section>
+
+  <section class="ax-people">
+    <h3>People</h3>
+    <ul>
+      <li>Rishikesh Bhyri, MS</li>
+      <li>Peter C. W. Kim, MD, PhD</li>
+      <li>Philip J. Seger, MD</li>
+    </ul>
+  </section>
+
+  <ol class="ax-notes">
+    <li>National Quality Forum estimate, via AHRQ PSNet.</li>
+    <li>Current version, tested in 15 live operating rooms.</li>
+    <li>From published studies of manual counting.</li>
+  </ol>
+
+</div>
+
+<script>
+  // Load Drive's player only when the visitor clicks, so the page controls the thumbnail.
+  document.querySelectorAll('.ax-facade').forEach(function (btn) {
+    btn.addEventListener('click', function () {
+      var f = document.createElement('iframe');
+      f.className = 'fitvidsignore';
+      f.src = btn.getAttribute('data-src');
+      f.title = btn.getAttribute('data-title');
+      f.allow = 'autoplay; fullscreen';
+      f.allowFullscreen = true;
+      btn.replaceWith(f);
+    });
+  });
+</script>

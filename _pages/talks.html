@@ -8,13 +8,16 @@ author_profile: true
 {% include base_path %}
 
 <p style="font-size: 1.05rem; color: #475569; margin-bottom: 2rem; line-height: 1.6;">
-Selected graduate research and industry projects across computer vision, generative modeling, and intelligent systems.
+Research and industry projects in computer vision, mostly on visual reasoning for medical and surgical data. Published work is also listed under <a href="{{ base_path }}/kagaj/">Papers</a>.
 </p>
 
 {% assign sorted_talks = site.talks | sort: "order" %}
+{% assign undergrad_talks = sorted_talks | where: "level", "Undergraduate" %}
+{% assign coursework_talks = sorted_talks | where: "group", "coursework" %}
+{% assign archived_count = undergrad_talks.size | plus: coursework_talks.size %}
 
 {% for post in sorted_talks %}
-  {% if post.level != "Undergraduate" %}
+  {% if post.level != "Undergraduate" and post.group != "coursework" %}
     {% include archive-single-talk.html %}
   {% endif %}
 {% endfor %}
@@ -22,18 +25,35 @@ Selected graduate research and industry projects across computer vision, generat
 <details class="undergrad-collapsible">
   <summary class="undergrad-summary">
     <span class="undergrad-summary-title">
-      <i class="fas fa-archive fa-fw" style="color: #64748b;"></i> Undergraduate Projects (VIT, 2017–2021)
+      <i class="fas fa-archive fa-fw" style="color: #64748b;"></i> Coursework and archived projects
     </span>
-    <span class="undergrad-summary-badge">4 archived projects &bull; Click to expand</span>
+    <span class="undergrad-summary-badge">{{ archived_count }} projects &bull; click to expand</span>
   </summary>
   <div class="undergrad-content">
-    <p class="undergrad-note">
-      Archived coursework and early capstone projects completed during undergraduate B.Tech studies.
-    </p>
-    {% for post in sorted_talks %}
-      {% if post.level == "Undergraduate" %}
-        {% include archive-single-talk.html %}
-      {% endif %}
-    {% endfor %}
+
+    <details class="archive-sub">
+      <summary class="archive-sub__summary">
+        <span>Graduate coursework (University at Buffalo)</span>
+        <span class="undergrad-summary-badge">{{ coursework_talks.size }}</span>
+      </summary>
+      <div class="archive-sub__content">
+        {% for post in coursework_talks %}
+          {% include archive-single-talk.html %}
+        {% endfor %}
+      </div>
+    </details>
+
+    <details class="archive-sub">
+      <summary class="archive-sub__summary">
+        <span>Undergraduate projects (VIT, 2017–2021)</span>
+        <span class="undergrad-summary-badge">{{ undergrad_talks.size }}</span>
+      </summary>
+      <div class="archive-sub__content">
+        {% for post in undergrad_talks %}
+          {% include archive-single-talk.html %}
+        {% endfor %}
+      </div>
+    </details>
+
   </div>
 </details>
